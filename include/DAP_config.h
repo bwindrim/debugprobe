@@ -504,7 +504,7 @@ It is recommended to provide the following LEDs for status indication:
 */
 __STATIC_INLINE void LED_CONNECTED_OUT (uint32_t bit) {
 #ifdef PROBE_DAP_CONNECTED_LED
-  gpio_put(PROBE_DAP_CONNECTED_LED, bit);
+  gpio_put(PROBE_DAP_CONNECTED_LED, bit ? LED_ON : LED_OFF);
 #endif
 }
 
@@ -515,7 +515,7 @@ __STATIC_INLINE void LED_CONNECTED_OUT (uint32_t bit) {
 */
 __STATIC_INLINE void LED_RUNNING_OUT (uint32_t bit) {
 #ifdef PROBE_DAP_RUNNING_LED
-  gpio_put(PROBE_DAP_RUNNING_LED, bit);
+  gpio_put(PROBE_DAP_RUNNING_LED, bit ? LED_ON : LED_OFF);
 #endif
 }
 
@@ -567,10 +567,12 @@ __STATIC_INLINE void DAP_SETUP (void) {
 #ifdef PROBE_DAP_CONNECTED_LED
     gpio_init(PROBE_DAP_CONNECTED_LED);
     gpio_set_dir(PROBE_DAP_CONNECTED_LED, GPIO_OUT);
+    gpio_put(PROBE_DAP_CONNECTED_LED, LED_OFF);
 #endif
 #ifdef PROBE_DAP_RUNNING_LED
     gpio_init(PROBE_DAP_RUNNING_LED);
     gpio_set_dir(PROBE_DAP_RUNNING_LED, GPIO_OUT);
+    gpio_put(PROBE_DAP_RUNNING_LED, LED_OFF);
 #endif
 }
 

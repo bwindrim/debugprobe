@@ -114,16 +114,17 @@ void usb_thread(void *ptr)
 #ifdef PROBE_USB_CONNECTED_LED
     gpio_init(PROBE_USB_CONNECTED_LED);
     gpio_set_dir(PROBE_USB_CONNECTED_LED, GPIO_OUT);
+    gpio_put(PROBE_USB_CONNECTED_LED, LED_OFF);
 #endif
     TickType_t wake;
     wake = xTaskGetTickCount();
     do {
         tud_task();
 #ifdef PROBE_USB_CONNECTED_LED
-        if (!gpio_get(PROBE_USB_CONNECTED_LED) && tud_ready())
-            gpio_put(PROBE_USB_CONNECTED_LED, 1);
+        if ((LED_OFF == gpio_get(PROBE_USB_CONNECTED_LED)) && tud_ready())
+            gpio_put(PROBE_USB_CONNECTED_LED, LED_ON);
         else
-            gpio_put(PROBE_USB_CONNECTED_LED, 0);
+            gpio_put(PROBE_USB_CONNECTED_LED, LED_OFF);
 #endif
         // implied bus-reset detection
         if (!tud_connected() && was_configured)
