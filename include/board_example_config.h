@@ -92,6 +92,9 @@
 #define PROBE_UART_RX_LED 7
 #define PROBE_UART_TX_LED 8
 
+#define LED_ON 1
+#define LED_OFF 0
+
 #define PROBE_PRODUCT_STRING "Example Debug Probe"
 
 #endif
